@@ -1,0 +1,66 @@
+Html<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Like Button Example</title>
+<style>
+
+{
+        font-size: 18px;
+        padding: 10px 20px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #ddd;
+        transition: background-color 0.3s;
+        
+    #likeBtn.liked {
+        background-color: #007BFF;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<h2>Like Button Demo</h2>
+<button id="likeBtn"> Like (<span id="likeCount">0</span>)</button>
+
+<script>
+    
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCountEl = document.getElementById('likeCount');
+
+    let likeCount = parseInt(localStorage.getItem('likeCount')) || 0;
+    let isLiked = localStorage.getItem('isLiked') === 'true';
+
+    
+    likeCountEl.textContent = likeCount;
+    if (isLiked) {
+        likeBtn.classList.add('liked');
+    }
+
+
+    likeBtn.addEventListener('click', () => {
+        if (isLiked) {
+            likeCount--;
+            isLiked = false;
+            likeBtn.classList.remove('liked');
+        } else {
+            likeCount++;
+            isLiked = true;
+            likeBtn.classList.add('liked');
+        }
+
+        
+        likeCountEl.textContent = likeCount;
+
+        // Save state
+        localStorage.setItem('likeCount', likeCount);
+        localStorage.setItem('isLiked', isLiked);
+    });
+</script>
+
+</body>
+</html>
+
